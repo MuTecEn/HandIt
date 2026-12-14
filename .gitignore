@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/
+paper/
+TECHNICAL_LOG.md
+CLAUDE.md
+models/gesture_model_previous.joblib

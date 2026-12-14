@@ -1,0 +1,3 @@
+test,participant,hand,frames,accuracy,accepted_correct,accepted_wrong,weakest_sign
+new person,P01,right,1750,78.7,50.3,0.8,D 34%
+new person,P02,right,1750,84.1,64.9,1.3,C 45%
