@@ -8,12 +8,9 @@ There are seven signs, one for each letter: C D E F G A B. They are the Curwen h
 in music teaching (do re mi fa so la ti), with do always on C. One hand is enough, and it can be
 either hand.
 
-**You decide when each note is sung. The score decides what is sung.**
-
 ## Quick start
 
-You need Windows, a webcam, speakers or headphones, and [uv](https://docs.astral.sh/uv/). The
-project was developed on Windows 11 with Python 3.10; other systems have not been tested.
+You need a webcam, speakers or headphones, and [uv](https://docs.astral.sh/uv/). 
 
 Open a terminal in this folder and run:
 
