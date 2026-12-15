@@ -15,11 +15,12 @@ You need a webcam, speakers or headphones, and [uv](https://docs.astral.sh/uv/).
 Open a terminal in this folder and run:
 
 ```
-uv sync --python 3.10
-.venv\Scripts\python sing_score.py
+uv sync
+uv run python sing_score.py
 ```
 
-The first line installs everything and is only needed once. The second starts "Twinkle,
+The same commands work on Windows, macOS and Linux, with Python 3.10 or newer. The first line
+installs everything and is only needed once. The second starts "Twinkle,
 Twinkle, Little Star". A trained recogniser is included, so you don't have to train anything
 first. It has only learned one person's hand so far, so it may not recognise yours well until
 you [record your own signs](#record-your-own-signs).
@@ -27,7 +28,7 @@ you [record your own signs](#record-your-own-signs).
 ## Sing a song
 
 ```
-.venv\Scripts\python sing_score.py scores\aloha_oe.mxl
+uv run python sing_score.py scores/aloha_oe.mxl
 ```
 
 Wait until the terminal says `Ready. Make the first sign.` The voice is prepared first, which
@@ -73,7 +74,7 @@ the songs, their sources and the options they need.
 ## Record your own signs
 
 ```
-.venv\Scripts\python collect_data.py --participant P02 --hand left
+uv run python collect_data.py --participant P02 --hand left
 ```
 
 - **Participant:** use a code, never a name. P01 is taken. One person keeps the same code for
@@ -97,7 +98,7 @@ Only the positions of 21 points on the hand are stored, no pictures. Recordings 
 ## Train the recogniser
 
 ```
-.venv\Scripts\python train.py
+uv run python train.py
 ```
 
 This takes a few seconds and does two things:
@@ -115,7 +116,7 @@ so copy that file elsewhere if you want to keep it for longer. To go back, copy 
 ### The recogniser
 
 ```
-.venv\Scripts\python train.py --test-only
+uv run python train.py --test-only
 ```
 
 This tests without replacing the recogniser.
@@ -141,7 +142,7 @@ This prints the bar, pitch and syllable of every note, so you can check a new so
 singing it:
 
 ```
-.venv\Scripts\python -c "from score import load_score; [print(n.bar, n.name, n.syllable) for n in load_score('scores/twinkle.musicxml')]"
+uv run python -c "from score import load_score; [print(n.bar, n.name, n.syllable) for n in load_score('scores/twinkle.musicxml')]"
 ```
 
 ### Everything together
@@ -149,10 +150,16 @@ singing it:
 Run `sing_score.py` and sing a short song. `Your hand:` shows the recognised sign and the
 confidence, from 0 to 1. Below 0.75, no sign is shown.
 
-There are no automatic tests. Following, voice and display have been tested with simulated
-input; a documented test with real performers or listeners is still missing.
-[TECHNICAL_LOG.md](TECHNICAL_LOG.md) has the results and explains how to test without a webcam
-or sound.
+### Automatic tests
+
+```
+uv run pytest
+```
+
+This tests the score follower (`follower.py`) with simulated hand signs, without a camera or
+sound: when a note starts and ends, wrong signs, repeated notes and the downward beat. Voice and
+display have been tested with simulated input; a documented test with real performers or
+listeners is still missing.
 
 ## If something goes wrong
 
@@ -194,8 +201,8 @@ or sound.
 
 | File or folder | What it contains |
 |---|---|
-| `data/landmarks.csv` | All recorded signs |
-| `data/landmarks_original.csv` | Backup of the first recording in its old format |
+| `data/landmarks.csv` | All recorded signs (kept locally, not in the repository) |
+| `data/landmarks_original.csv` | Backup of the first recording in its old format (local) |
 | `models/` | The recogniser, the previous one, and the latest test results |
 | `hand_landmarker.task` | Google's MediaPipe model that finds the hand |
 | `scores/` | Songs |
@@ -205,10 +212,11 @@ or sound.
 
 | File or folder | What it contains |
 |---|---|
-| `TECHNICAL_LOG.md` | How it works in detail, why it was built this way, test results, open questions |
-| `paper/` | Draft of the paper for NIME 2027, with planning notes |
-| `CLAUDE.md` | Instructions for the AI assistant used in this project |
+| `TECHNICAL_LOG.md` | How it works in detail, why it was built this way, test results, open questions (local) |
+| `paper/` | Draft of the paper for NIME 2027, with planning notes (local) |
+| `CLAUDE.md` | Instructions for the AI assistant used in this project (local) |
 | `pyproject.toml`, `uv.lock` | The Python packages the project needs |
+| `tests/` | Automatic tests of the score follower |
 | `requirements.txt`, `src/` | Not used |
 
 ## How it works
